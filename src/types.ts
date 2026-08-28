@@ -107,6 +107,7 @@ export type ArticleListItem = {
   excerpt: string | null;
   publishedAt: string | null;
   coverUrl?: string | null;
+  coverId?: string | null;
   symbol: string | null;
   resultR: number | null;
   tradeStatus: TradeStatus | null;

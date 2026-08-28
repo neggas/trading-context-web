@@ -3,24 +3,31 @@ import { API_URL } from "data/client";
 
 const apiBase = () => API_URL.replace(/\/$/, "");
 
+const MEDIA_ID_RE = /(?:\/web)?\/media\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
+
 export const publicMediaUrl = (mediaId: string): string =>
   `${apiBase()}/media/${mediaId}`;
 
-/** If the API still serialized localhost URLs, point them at the configured API. */
-export const rewriteMediaUrl = (url: string | null | undefined): string => {
+/**
+ * List endpoints return coverUrl built with the API BASE_URL (often localhost
+ * or an internal host). Rebuild against NEXT_PUBLIC_API_URL, same as article
+ * detail pages.
+ */
+export const rewriteMediaUrl = (
+  url: string | null | undefined,
+  mediaId?: string | null
+): string => {
+  if (mediaId) return publicMediaUrl(mediaId);
   if (!url) return "";
   try {
     const parsed = new URL(url, API_URL);
-    if (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") {
-      const api = new URL(API_URL);
-      parsed.protocol = api.protocol;
-      parsed.host = api.host;
-      return parsed.toString();
-    }
-    return parsed.toString();
+    const match = parsed.pathname.match(MEDIA_ID_RE);
+    if (match) return publicMediaUrl(match[1]);
   } catch {
-    return url;
+    const match = url.match(MEDIA_ID_RE);
+    if (match) return publicMediaUrl(match[1]);
   }
+  return url;
 };
 
 export const mediaSrc = (

@@ -11,7 +11,7 @@ type TradeRowProps = {
 
 const TradeRow: FC<TradeRowProps> = ({ item, ...props }) => {
   const isProfit = (item.resultR ?? 0) >= 0;
-  const coverUrl = rewriteMediaUrl(item.coverUrl);
+  const coverUrl = rewriteMediaUrl(item.coverUrl, item.coverId);
 
   return (
     <Link as={NextLink} href={`/article/${item.slug}`} _hover={{ textDecoration: "none" }}>
@@ -35,7 +35,7 @@ const TradeRow: FC<TradeRowProps> = ({ item, ...props }) => {
       >
         {coverUrl ? (
           <Box
-            display={{ base: "none", md: "block" }}
+            display="block"
             w="88px"
             aspectRatio="16 / 9"
             borderRadius="6px"

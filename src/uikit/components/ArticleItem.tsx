@@ -12,7 +12,7 @@ type ArticleItemProps = {
 const ArticleItem: FC<ArticleItemProps> = ({ item, ...props }) => {
   const isProfit = (item.resultR ?? 0) >= 0;
   const isBacktest = item.type === "backtest";
-  const coverUrl = rewriteMediaUrl(item.coverUrl);
+  const coverUrl = rewriteMediaUrl(item.coverUrl, item.coverId);
 
   return (
     <Link as={NextLink} href={`/article/${item.slug}`} _hover={{ textDecoration: "none" }}>
@@ -20,7 +20,7 @@ const ArticleItem: FC<ArticleItemProps> = ({ item, ...props }) => {
         as="article"
         display="grid"
         gridTemplateColumns={{
-          base: "1fr",
+          base: coverUrl ? "88px 1fr auto" : "1fr auto",
           md: coverUrl ? "160px 1fr auto" : "1fr auto",
         }}
         gap={{ base: "16px", md: "28px" }}
@@ -35,7 +35,7 @@ const ArticleItem: FC<ArticleItemProps> = ({ item, ...props }) => {
       >
         {coverUrl && (
           <Box
-            display={{ base: "none", md: "block" }}
+            display="block"
             w="160px"
             aspectRatio="16 / 9"
             borderRadius="8px"

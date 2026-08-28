@@ -74,6 +74,7 @@ export default async function HomePage() {
                   coverUrl: article.coverMedia
                     ? mediaSrc(article.coverMedia)
                     : null,
+                  coverId: article.coverMedia?.id ?? null,
                   symbol: article.trade?.symbol ?? null,
                   resultR: article.trade?.resultR ?? null,
                   tradeStatus: article.trade?.status ?? null,
