@@ -1,95 +1,90 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { Box, Heading, Text, Button, Flex } from "@chakra-ui/react";
+import Link from "next/link";
+import Page from "uikit/components/Page";
+import PageLabel from "uikit/display/PageLabel";
+import SectionHeading from "uikit/display/SectionHeading";
+import HomeStatsBar from "uikit/display/HomeStatsBar";
+import TradeRow from "uikit/components/TradeRow";
+import EmptyState from "uikit/display/EmptyState";
+import { getLatestTrades, getHomeStats } from "data/api";
+import { mediaSrc } from "utils/media";
 
-export default function Home() {
+export default async function HomePage() {
+  const [latestTrades, stats] = await Promise.all([
+    getLatestTrades(3),
+    getHomeStats(),
+  ]);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <Page>
+      <Box
+        as="section"
+        minH={{ base: "480px", md: "580px" }}
+        display="flex"
+        flexDir="column"
+        justifyContent="center"
+        position="relative"
+      >
+        <PageLabel>Public trading journal</PageLabel>
+        <Heading as="h1" variant="homeTitle" maxW="880px" mt="18px">
+          Documenting the journey of a trader.
+        </Heading>
+        <Text variant="pageDescription" maxW="600px" mt="28px">
+          Real trades. Real backtests. Real mistakes. A transparent journal
+          documenting the process behind every decision.
+        </Text>
+        <Flex gap="12px" mt="40px" flexWrap="wrap">
+          <Link href="/live">
+            <Button variant="primary">Read live trades</Button>
+          </Link>
+          <Link href="/backtest">
+            <Button variant="secondary">Explore backtests</Button>
+          </Link>
+        </Flex>
+      </Box>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      <Box as="section" mt={{ base: "40px", md: "24px" }}>
+        <SectionHeading
+          title="Latest trades"
+          linkLabel="View all →"
+          linkHref="/live"
+        />
+        {latestTrades.length === 0 ? (
+          <EmptyState
+            title="No published trades yet"
+            description="Live trades will appear here once they are published from the journal."
+          />
+        ) : (
+          <Box
+            borderTop="1px solid"
+            borderColor="border"
+            borderRadius="0 0 12px 12px"
+            overflow="hidden"
           >
-            <Image
-              className={styles.logo}
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+            {latestTrades.map((article) => (
+              <TradeRow
+                key={article.id}
+                item={{
+                  id: article.id,
+                  type: article.type,
+                  title: article.title,
+                  slug: article.slug,
+                  excerpt: article.excerpt,
+                  publishedAt: article.publishedAt,
+                  coverUrl: article.coverMedia
+                    ? mediaSrc(article.coverMedia)
+                    : null,
+                  symbol: article.trade?.symbol ?? null,
+                  resultR: article.trade?.resultR ?? null,
+                  tradeStatus: article.trade?.status ?? null,
+                }}
+              />
+            ))}
+          </Box>
+        )}
+      </Box>
+
+      <HomeStatsBar stats={stats} />
+    </Page>
   );
 }
