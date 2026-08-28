@@ -3,6 +3,7 @@ import { Box, BoxProps, Link, Text } from "@chakra-ui/react";
 import NextLink from "next/link";
 import type { ArticleListItem } from "types";
 import { formatDate, formatR } from "utils/format";
+import { rewriteMediaUrl } from "utils/media";
 
 type TradeRowProps = {
   item: ArticleListItem;
@@ -10,6 +11,7 @@ type TradeRowProps = {
 
 const TradeRow: FC<TradeRowProps> = ({ item, ...props }) => {
   const isProfit = (item.resultR ?? 0) >= 0;
+  const coverUrl = rewriteMediaUrl(item.coverUrl);
 
   return (
     <Link as={NextLink} href={`/article/${item.slug}`} _hover={{ textDecoration: "none" }}>
@@ -18,7 +20,7 @@ const TradeRow: FC<TradeRowProps> = ({ item, ...props }) => {
         display="grid"
         gridTemplateColumns={{
           base: "1fr auto",
-          md: item.coverUrl ? "88px 1fr auto" : "120px 1fr auto",
+          md: coverUrl ? "88px 1fr auto" : "120px 1fr auto",
         }}
         gap={{ base: "16px", md: "24px" }}
         alignItems="center"
@@ -31,7 +33,7 @@ const TradeRow: FC<TradeRowProps> = ({ item, ...props }) => {
         _hover={{ bg: "rgba(255,255,255,0.02)" }}
         {...props}
       >
-        {item.coverUrl ? (
+        {coverUrl ? (
           <Box
             display={{ base: "none", md: "block" }}
             w="88px"
@@ -44,7 +46,7 @@ const TradeRow: FC<TradeRowProps> = ({ item, ...props }) => {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={item.coverUrl}
+              src={coverUrl}
               alt=""
               style={{
                 width: "100%",

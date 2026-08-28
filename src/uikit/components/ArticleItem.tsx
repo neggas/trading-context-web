@@ -3,6 +3,7 @@ import { Box, BoxProps, Link, Text } from "@chakra-ui/react";
 import NextLink from "next/link";
 import type { ArticleListItem } from "types";
 import { formatDate, formatR } from "utils/format";
+import { rewriteMediaUrl } from "utils/media";
 
 type ArticleItemProps = {
   item: ArticleListItem;
@@ -11,6 +12,7 @@ type ArticleItemProps = {
 const ArticleItem: FC<ArticleItemProps> = ({ item, ...props }) => {
   const isProfit = (item.resultR ?? 0) >= 0;
   const isBacktest = item.type === "backtest";
+  const coverUrl = rewriteMediaUrl(item.coverUrl);
 
   return (
     <Link as={NextLink} href={`/article/${item.slug}`} _hover={{ textDecoration: "none" }}>
@@ -19,7 +21,7 @@ const ArticleItem: FC<ArticleItemProps> = ({ item, ...props }) => {
         display="grid"
         gridTemplateColumns={{
           base: "1fr",
-          md: item.coverUrl ? "160px 1fr auto" : "1fr auto",
+          md: coverUrl ? "160px 1fr auto" : "1fr auto",
         }}
         gap={{ base: "16px", md: "28px" }}
         py="28px"
@@ -31,7 +33,7 @@ const ArticleItem: FC<ArticleItemProps> = ({ item, ...props }) => {
         _hover={{ bg: "rgba(255,255,255,0.015)" }}
         {...props}
       >
-        {item.coverUrl && (
+        {coverUrl && (
           <Box
             display={{ base: "none", md: "block" }}
             w="160px"
@@ -44,7 +46,7 @@ const ArticleItem: FC<ArticleItemProps> = ({ item, ...props }) => {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={item.coverUrl}
+              src={coverUrl}
               alt=""
               style={{
                 width: "100%",
