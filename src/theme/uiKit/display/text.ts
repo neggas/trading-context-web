@@ -174,21 +174,6 @@ const Text: ComponentStyleConfig = {
       transition: "color .2s",
       _hover: { color: "text" },
     },
-    backtestName: {
-      fontSize: "21px",
-      fontWeight: 550,
-    },
-    backtestPeriod: {
-      color: "muted",
-      fontSize: "12px",
-    },
-    backtestDesc: {
-      maxW: "650px",
-      mt: "12px",
-      color: "secondary",
-      fontSize: "14px",
-      lineHeight: "1.7",
-    },
   },
   sizes: {},
   defaultProps: {

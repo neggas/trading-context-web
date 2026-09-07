@@ -58,24 +58,6 @@ export type Trade = {
   updatedAt: string;
 };
 
-export type Backtest = {
-  id: string;
-  articleId: string;
-  strategyName: string;
-  market: string;
-  timeframe: string | null;
-  periodStart: string | null;
-  periodEnd: string | null;
-  totalTrades: number;
-  winningTrades: number;
-  losingTrades: number;
-  winRate: number | null;
-  totalR: number | null;
-  maxDrawdownR: number | null;
-  createdAt: string;
-  updatedAt: string;
-};
-
 export type Article = {
   id: string;
   type: ArticleType;
@@ -88,7 +70,6 @@ export type Article = {
   updatedAt: string;
   sections: ArticleSection[];
   trade: Trade | null;
-  backtest: Backtest | null;
   coverMedia: Media | null;
 };
 

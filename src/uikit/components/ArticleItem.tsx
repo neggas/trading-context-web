@@ -11,7 +11,6 @@ type ArticleItemProps = {
 
 const ArticleItem: FC<ArticleItemProps> = ({ item, ...props }) => {
   const isProfit = (item.resultR ?? 0) >= 0;
-  const isBacktest = item.type === "backtest";
   const coverUrl = rewriteMediaUrl(item.coverUrl, item.coverId);
 
   return (
@@ -66,14 +65,14 @@ const ArticleItem: FC<ArticleItemProps> = ({ item, ...props }) => {
               fontWeight={600}
               letterSpacing="0.1em"
               textTransform="uppercase"
-              color={isBacktest ? "muted" : "accent"}
+              color="accent"
               border="1px solid"
-              borderColor={isBacktest ? "border" : "rgba(138,168,255,0.4)"}
+              borderColor="rgba(138,168,255,0.4)"
               px="7px"
               py="2px"
               borderRadius="999px"
             >
-              {isBacktest ? "Backtest" : "Live"}
+              Live
             </Text>
             {item.symbol && (
               <Text as="span" fontSize="11px" color="muted">

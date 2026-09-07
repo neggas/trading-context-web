@@ -30,15 +30,12 @@ export default async function HomePage() {
           Documenting the journey of a trader.
         </Heading>
         <Text variant="pageDescription" maxW="600px" mt="28px">
-          Real trades. Real backtests. Real mistakes. A transparent journal
+          Real trades. Real mistakes. A transparent journal
           documenting the process behind every decision.
         </Text>
         <Flex gap="12px" mt="40px" flexWrap="wrap">
           <Link href="/live">
             <Button variant="primary">Read live trades</Button>
-          </Link>
-          <Link href="/backtest">
-            <Button variant="secondary">Explore backtests</Button>
           </Link>
         </Flex>
       </Box>

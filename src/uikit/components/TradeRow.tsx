@@ -68,7 +68,7 @@ const TradeRow: FC<TradeRowProps> = ({ item, ...props }) => {
           <Text variant="tradeSub">
             {formatDate(item.publishedAt)}
             {item.symbol ? ` · ${item.symbol}` : ""}
-            {` · ${item.type === "live" ? "Live" : "Backtest"}`}
+            {` · Live`}
           </Text>
         </Box>
         <Text

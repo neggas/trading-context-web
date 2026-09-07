@@ -70,7 +70,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           letterSpacing="0.1em"
           fontWeight={600}
         >
-          {article.type === "live" ? "LIVE TRADE" : "BACKTEST"}
+          LIVE TRADE
         </Text>
         <Text variant="metaMuted">{formatDateTime(article.publishedAt)}</Text>
         {trade?.symbol && (

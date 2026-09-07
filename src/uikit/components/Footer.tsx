@@ -29,9 +29,6 @@ const Footer: FC<BoxProps> = (props) => (
         <Link href="/live" color="muted" fontSize="12px" _hover={{ color: "text" }}>
           Live
         </Link>
-        <Link href="/backtest" color="muted" fontSize="12px" _hover={{ color: "text" }}>
-          Backtest
-        </Link>
         <Link href="/about" color="muted" fontSize="12px" _hover={{ color: "text" }}>
           About
         </Link>

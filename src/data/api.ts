@@ -81,10 +81,6 @@ export async function getSymbols(type: ArticleType): Promise<string[]> {
   }
 }
 
-export async function getBacktests(): Promise<Article[]> {
-  return getPublishedArticles("backtest");
-}
-
 export type ListFilter = {
   value: string;
   label: string;
@@ -92,16 +88,6 @@ export type ListFilter = {
 
 export async function getLiveFilters(): Promise<ListFilter[]> {
   const symbols = await getSymbols("live");
-  return [
-    { value: "all", label: "All" },
-    ...symbols.map((s) => ({ value: s, label: s })),
-    { value: "winners", label: "Winners" },
-    { value: "losers", label: "Losers" },
-  ];
-}
-
-export async function getBacktestFilters(): Promise<ListFilter[]> {
-  const symbols = await getSymbols("backtest");
   return [
     { value: "all", label: "All" },
     ...symbols.map((s) => ({ value: s, label: s })),

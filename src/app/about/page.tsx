@@ -28,12 +28,6 @@ export default function AboutPage() {
         <Text variant="aboutQuote" my={{ base: "48px", md: "64px" }}>
           The goal is to document the process, not just the result.
         </Text>
-        <Text variant="aboutContent" mb="28px">
-          Live trades and backtests are deliberately separated. Live trading
-          represents decisions made in real time, while backtesting is used to
-          understand whether a methodology actually has an edge over a large
-          historical sample.
-        </Text>
         <Text variant="aboutContent">
           Everything published here is part of the learning process.
         </Text>
