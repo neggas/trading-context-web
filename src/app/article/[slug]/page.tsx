@@ -96,25 +96,45 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         />
       )}
 
+      {trade?.events && trade.events.length > 0 && (
+        <Box mt={{ base: "56px", md: "72px" }}>
+          <Heading
+            as="h2"
+            variant="sectionTitle"
+            mb="28px"
+            fontSize="28px"
+          >
+            Timeline
+          </Heading>
+          <Timeline events={trade.events} mt="0" />
+        </Box>
+      )}
+
       {article.sections
         .slice()
         .sort((a, b) => a.position - b.position)
         .map((section) => {
-          const isManagement = section.title === "Trade Management";
-          const isResult = section.title === "The Result";
+          const isResult =
+            section.title?.toLowerCase() === "the result" ||
+            section.title?.toLowerCase() === "result";
           return (
             <ArticleSection
               key={section.id}
               section={section}
-              timeline={
-                isManagement && trade ? <Timeline events={trade.events} /> : undefined
-              }
               resultBox={
                 isResult && trade ? <ResultBox trade={trade} /> : undefined
               }
             />
           );
         })}
+
+      {trade &&
+        trade.resultR !== null &&
+        !article.sections.some(
+          (s) =>
+            s.title?.toLowerCase() === "the result" ||
+            s.title?.toLowerCase() === "result"
+        ) && <ResultBox trade={trade} />}
     </Page>
   );
 }

@@ -1,10 +1,5 @@
 import { apiFetch } from "data/client";
-import type {
-  Article,
-  ArticleListItem,
-  ArticleType,
-  HomeStats,
-} from "types";
+import type { Article, ArticleListItem, ArticleType } from "types";
 
 export async function getPublishedArticles(
   type?: ArticleType
@@ -53,22 +48,6 @@ export async function getPublishedListItems(
     return Array.isArray(data) ? data : [];
   } catch {
     return [];
-  }
-}
-
-export async function getHomeStats(): Promise<HomeStats> {
-  const fallback: HomeStats = {
-    liveTrades: 0,
-    winRate: null,
-    totalR: null,
-    avgRR: null,
-  };
-  try {
-    const data = await apiFetch<HomeStats>(`/stats`);
-    if (!data || typeof data !== "object") return fallback;
-    return data;
-  } catch {
-    return fallback;
   }
 }
 

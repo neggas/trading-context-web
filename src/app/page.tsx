@@ -3,17 +3,13 @@ import Link from "next/link";
 import Page from "uikit/components/Page";
 import PageLabel from "uikit/display/PageLabel";
 import SectionHeading from "uikit/display/SectionHeading";
-import HomeStatsBar from "uikit/display/HomeStatsBar";
 import TradeRow from "uikit/components/TradeRow";
 import EmptyState from "uikit/display/EmptyState";
-import { getLatestTrades, getHomeStats } from "data/api";
+import { getLatestTrades } from "data/api";
 import { mediaSrc } from "utils/media";
 
 export default async function HomePage() {
-  const [latestTrades, stats] = await Promise.all([
-    getLatestTrades(3),
-    getHomeStats(),
-  ]);
+  const latestTrades = await getLatestTrades(3);
 
   return (
     <Page>
@@ -74,6 +70,7 @@ export default async function HomePage() {
                   coverId: article.coverMedia?.id ?? null,
                   symbol: article.trade?.symbol ?? null,
                   resultR: article.trade?.resultR ?? null,
+                  pnlUsd: article.trade?.pnlUsd ?? null,
                   tradeStatus: article.trade?.status ?? null,
                 }}
               />
@@ -81,8 +78,6 @@ export default async function HomePage() {
           </Box>
         )}
       </Box>
-
-      <HomeStatsBar stats={stats} />
     </Page>
   );
 }

@@ -41,6 +41,8 @@ export type TradeEvent = {
   createdAt: string;
 };
 
+export type RiskMode = "amount" | "percent";
+
 export type Trade = {
   id: string;
   articleId: string;
@@ -50,6 +52,9 @@ export type Trade = {
   stopLoss: number | null;
   takeProfit: number | null;
   resultR: number | null;
+  riskMode: RiskMode | null;
+  riskValue: number | null;
+  pnlUsd: number | null;
   status: TradeStatus;
   openedAt: string | null;
   closedAt: string | null;
@@ -73,13 +78,6 @@ export type Article = {
   coverMedia: Media | null;
 };
 
-export type HomeStats = {
-  liveTrades: number;
-  winRate: number | null;
-  totalR: number | null;
-  avgRR: number | null;
-};
-
 export type ArticleListItem = {
   id: string;
   type: ArticleType;
@@ -91,5 +89,6 @@ export type ArticleListItem = {
   coverId?: string | null;
   symbol: string | null;
   resultR: number | null;
+  pnlUsd: number | null;
   tradeStatus: TradeStatus | null;
 };

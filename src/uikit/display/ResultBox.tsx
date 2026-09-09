@@ -10,13 +10,20 @@ type ResultBoxProps = {
 
 const ResultBox: FC<ResultBoxProps> = ({ trade, ...props }) => {
   const isProfit = (trade.resultR ?? 0) >= 0;
+  const riskLabel =
+    trade.riskMode === "percent" && trade.riskValue != null
+      ? `${trade.riskValue}%`
+      : trade.riskMode === "amount" && trade.riskValue != null
+        ? `${trade.riskValue}$`
+        : "—";
+
   const details = [
-    { label: "Risk", value: "1%" },
+    { label: "Risk", value: riskLabel },
     {
-      label: "RR",
+      label: "PnL $",
       value:
-        trade.entryPrice != null && trade.stopLoss != null && trade.takeProfit != null
-          ? `1:${(Math.abs(trade.takeProfit - trade.entryPrice) / Math.abs(trade.entryPrice - trade.stopLoss)).toFixed(1)}`
+        trade.pnlUsd !== null && trade.pnlUsd !== undefined
+          ? `${trade.pnlUsd > 0 ? "+" : ""}${trade.pnlUsd.toFixed(2)}$`
           : "—",
     },
     { label: "Duration", value: formatDuration(trade.openedAt, trade.closedAt) },
